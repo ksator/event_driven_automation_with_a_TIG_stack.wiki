@@ -32,11 +32,11 @@ Execute the python script [upgrade_junos.py](https://github.com/ksator/event_dri
 
 Run these commands to configure the Junos devices (interfaces, BGP, grpc, snmp, ...)  
 
-[junos.yml](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/junos.yml) variables file: 
+[junos.yml](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/junos_configuration/junos.yml) variables file: 
 ```
 more junos_configuration/junos.yml
 ```
-[junos.j2](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/junos.j2) configuration template:   
+[junos.j2](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/junos_configuration/junos.j2) configuration template:   
 ```
 more junos_configuration/junos.j2
 ```
