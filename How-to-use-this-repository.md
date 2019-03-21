@@ -30,11 +30,22 @@ Execute the python script [upgrade_junos.py](https://github.com/ksator/event_dri
 
 ###  Configure Junos
 
-Run these commands to configure the Junos devices (interfaces, BGP, grpc, snmp, ...)
+Run these commands to configure the Junos devices (interfaces, BGP, grpc, snmp, ...)  
+
+Variables: 
 ```
 more junos_configuration/junos.yml
+```
+Configuration template:   
+```
 more junos_configuration/junos.j2
+```
+Python script to render the templates and load the configuration:  
+```
 python configure_junos.py
+```
+Output:
+```
 ls junos_configuration
 ```
 
@@ -50,8 +61,8 @@ python audit_junos.py
 ## next steps 
 
 For the next steps you can use of one these differents workflows:
-- [docker compose workflow]()
-- [make workflow]() (it is the easiest workflow)
+- [docker compose workflow](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/wiki/How-to-use-this-repository#docker-compose-workflow)
+- [make workflow](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/wiki/How-to-use-this-repository#make-workflow) (it is the easiest workflow)
 
 ### docker compose workflow 
 
