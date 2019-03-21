@@ -26,6 +26,6 @@ It also has:
 -  a python script [generate_saltstack_configuration.py](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/generate_saltstack_configuration.py) to generate SaltStack files from templates.  
 -  a python script [start_saltstack.py](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/start_saltstack.py) to start Saltstack services (master and minion) and proxies (one daemon Junos device)
 
-It has also a [Makefile](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/makefile) to simplify the demo. 
+It has also a [Makefile](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/Makefile) to simplify the demo. 
 
 This repository has been tested with an Ubuntu host running 16.04 release.
