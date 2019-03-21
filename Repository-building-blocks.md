@@ -1,4 +1,4 @@
-# Building blocks 
+# Repository building blocks 
 
 ## Telegraf
 
