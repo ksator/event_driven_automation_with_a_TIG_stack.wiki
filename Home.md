@@ -1,4 +1,4 @@
-Welcome to the event_driven_automation_with_a_TIG_stack wiki!
+Welcome to the repository wiki!
 
 This repository is about Event driven automation with a TIG stack and SaltStack.  
 
