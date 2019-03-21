@@ -6,7 +6,7 @@ git clone https://github.com/ksator/event_driven_automation_with_a_TIG_stack.git
 cd event_driven_automation_with_a_TIG_stack
 ```
 
-## Update the variables
+## Update the [variables.yml](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/variables.yml) file
 
 ```
 vi variables.yml
@@ -24,9 +24,9 @@ Run this command to verify if your devices are using these packages:
 jcluser@vMX1> show version | match "Junos:|openconfig|na telemetry"
 ```
 
-You can use the python script [upgrade-junos.py](upgrade-junos.py) to install these 2 packages on your Junos devices.  
+You can use the python script [upgrade-junos.py](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/upgrade-junos.py) to install these 2 packages on your Junos devices.  
 Download the Junos packages ```openconfig``` and ```network agent``` from ```http://download.juniper.net/``` and save them in the `event_driven_automation_with_a_TIG_stack` directory  
-Execute the python script [upgrade-junos.py](upgrade-junos.py) `python ./upgrade-junos.py`
+Execute the python script [upgrade-junos.py](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/upgrade-junos.py) `python ./upgrade-junos.py`
 
 ###  Configure Junos
 
@@ -47,74 +47,98 @@ python audit_junos.py
 ```
 
 
+## next steps 
 
-## Generate SaltStack files
+For the next steps you can use of one these differents workflows:
+- [docker compose workflow]()
+- [make workflow]() (it is the easiest workflow)
 
-Run this script to generate SaltStack files.  
-It uses your variables to create saltstack files (pillars, minion and proxy configurartion files, ...)
+### docker compose workflow 
+
+Run this script to generate Telegraf configuration files: 
 ```
-python render.py
+python generate_telegraf_configuration.py
+```
+Verify
+```
+ls tig_configuration/
 ```
 
-## run these commands to start the containers
-
+Run this script to generate SaltStack files: 
 ```
-docker-compose -f docker-compose.yml up -d
+python generate_saltstack_configuration.py
+```
+Verify
+```
+ls saltstack_configuration/
+```
+
+Run this command to change permissions for the directory `grafana_database`. This is required because the Grafana container will write its database to the local directory `grafana_database` 
+```
+chmod -R 777 grafana_database
+```
+
+Run this command to instantiate the containers (grafana, influxdb, telegraf, request tracker, salt master, salt minion). 
+```
+docker-compose up -d
+```
+Verify
+```
 docker images
+docker-compose ps
 docker ps
 ```
 
-## If you want to connect to a running container cli, run these commands:
+Run this command to start Saltstack services (master and minion) and proxies (one daemon Junos device)
 ```
-docker exec -it master bash
-exit
+python start_saltstack.py
 ```
-```
-docker exec -it minion1 bash
-exit
-```
-
-## Start the salt service
-Run these commands to start the salt service
-```
-docker exec -it master service salt-master start
-docker exec -it minion1 service salt-minion start
-```
-## Verify the setup works
+Verify
 ```
 docker exec -it master salt-key -L
 ```
 ```
 docker exec -it master salt minion1 test.ping
-docker exec -it master salt "minion1" cmd.run "pwd"
+docker exec -it master salt "minion1" cmd.run "more /etc/salt/minion"
 ```
 ```
-docker exec -it minion1 salt-proxy -d --proxyid=dc-vmx-3
-docker exec -it master salt dc-vmx-3 junos.cli 'show chassis hardware'
+docker exec -it master salt 'vMX*' junos.cli 'show chassis hardware'
+docker exec -it  master salt vMX1 junos.cli "show agent sensors"
+docker exec -it  master  salt 'vMX*' state.apply validate_running_bgp_sessions
 ```
-```
-docker exec -it minion1 salt-proxy -d --proxyid=dc-vmx-4
-docker exec -it master salt dc-vmx-4 junos.cli 'show chassis hardware'
-```
-```
-docker exec -it master salt-key -L
-```
-
-## Verify the junos syslog engine 
-```
-docker exec -it master salt 'dc-vmx-3' state.apply syslog
-```
-Connect to the master cli and watch the event bus:  
+run this command to start a shell session on the saltstack master
 ```
 docker exec -it master bash
+```
+on the saltstack master, run this command to verify is SaltStack receives webhook notifications from Grafana 
+
+```
+tcpdump -i eth0 port 5001 -vv
+```
+
+Salt provides a runner that displays events in real-time as they are received. Run this command on the saltstack master to watch the 0MQ event bus:
+```
 salt-run state.event pretty=True
 ```
-ssh the junos device and commit a configuration change and watch the event bus on the master
 
-## run these commands to stop the containers
+run this command on the salrtstack master to exit
+```
+exit
+```
+
+Run this command on the ubuntu host to stop and remove the containers 
 ```
 docker-compose -f docker-compose.yml down
-docker images
+```
+Verify
+```
+docker-compose ps
 docker ps
 docker ps -a
+docker images
 ```
+
+### make workflow 
+
+chmod -R 777 grafana_database
+
