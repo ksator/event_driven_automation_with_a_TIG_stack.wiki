@@ -1,0 +1,7 @@
+# What is a TIG stack
+
+A TIG stack uses:
+- Telegraf to collect data and to write the collected data in Influxdb
+- Influxdb to store the data collected
+- Grafana to visualize the data stored in Influxdb
+
