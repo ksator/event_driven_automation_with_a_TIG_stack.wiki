@@ -32,26 +32,26 @@ Execute the python script [upgrade_junos.py](https://github.com/ksator/event_dri
 
 Run these commands to configure the Junos devices (interfaces, BGP, grpc, snmp, ...)  
 
-Variables: 
+[junos.yml](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/junos.yml) variables file: 
 ```
 more junos_configuration/junos.yml
 ```
-Configuration template:   
+[junos.j2](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/junos.j2) configuration template:   
 ```
 more junos_configuration/junos.j2
 ```
-Python script to render the templates and load the configuration:  
+[configure_junos.py](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/configure_junos.py) python script to render the templates and load the configuration:  
 ```
 python configure_junos.py
 ```
-Output:
+[junos_configuration](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/junos_configuration) output directoty:
 ```
 ls junos_configuration
 ```
 
 ###  Audit BGP sessions state
 
-Run this command to audit BGP sessions state
+Execute the python script [audit_junos.py](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/audit_junos.py) to audit BGP sessions state
 
 ```
 python audit_junos.py
