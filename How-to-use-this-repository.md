@@ -24,9 +24,9 @@ Run this command to verify if your devices are using these packages:
 jcluser@vMX1> show version | match "Junos:|openconfig|na telemetry"
 ```
 
-You can use the python script [upgrade-junos.py](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/upgrade-junos.py) to install these 2 packages on your Junos devices.  
+You can use the python script [upgrade_junos.py](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/upgrade_junos.py) to install these 2 packages on your Junos devices.  
 Download the Junos packages ```openconfig``` and ```network agent``` from ```http://download.juniper.net/``` and save them in the `event_driven_automation_with_a_TIG_stack` directory  
-Execute the python script [upgrade-junos.py](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/upgrade-junos.py) `python ./upgrade-junos.py`
+Execute the python script [upgrade_junos.py](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/upgrade-junos.py) `python ./upgrade_junos.py`
 
 ###  Configure Junos
 
