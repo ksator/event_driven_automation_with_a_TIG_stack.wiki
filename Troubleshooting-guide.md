@@ -220,4 +220,44 @@ Run this command to understand which YANG deviations are used on a Junos device:
 jcluser@vMX-1> file more /opt/yang-pkg/junos-openconfig/yang/jnx-openconfig-dev.yang
 ```
 
+## SaltStack
+
+Run this command to check the salt-master service status
+``` 
+docker exec -it master service salt-master status
+```
+Run this command to check the salt-minion service status
+```
+docker exec -it minion1 service salt-minion status
+```
+Run this command to list the keys accepted by the master
+```
+docker exec -it master salt-key -L
+```
+Run these commands to validate master <-> minion communication
+```
+docker exec -it master salt minion1 test.ping
+docker exec -it master salt "minion1" cmd.run "more /etc/salt/minion"
+```
+Run this command to validate minion configuration 
+```
+docker exec -it minion1 more /etc/salt/minion
+```
+Run this command to validate master configuration
+```
+docker exec -it master more /etc/salt/master
+```
+Run this command to validate proxy configuration 
+```
+docker exec -it minion1 more /etc/salt/proxy
+```
+Run these commands to validate master <-> proxies <-> junos devices communication
+```
+docker exec -it master salt 'vMX*' junos.cli 'show chassis hardware'
+```
+to watch the event bus, start a shell session on the master and run this command:
+```
+docker exec -it master bash
+salt-run state.event pretty=True
+```
 
