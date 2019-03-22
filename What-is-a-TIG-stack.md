@@ -6,6 +6,9 @@ A TIG stack uses:
 
 Example with Junos devices  
 
+Lab topology
+![topology.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/resources/topology.png)  
+
 Fabric inventory (data pulled with SNMP)
 ![inventory.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/resources/inventory.png)  
 
