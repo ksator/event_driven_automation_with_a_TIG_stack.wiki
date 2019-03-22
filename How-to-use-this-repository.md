@@ -199,19 +199,34 @@ docker images
 
 There is a [Makefile](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/Makefile) at the root of the repository 
 
+#### generate Telegraf configuration files and saltstack files 
+
 Run this command to generate Telegraf configuration files and saltstack files 
 ```
 make generate-conf
 ```
+Verify the output in the directory [tig_configuration](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/tig_configuration) and in the directory [saltstack_configuration](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/saltstack_configuration)
+```
+ls tig_configuration/
+```
+```
+ls saltstack_configuration/
+```
+#### change permissions for the directory [grafana_database](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/grafana_database)  
+
 Run this command to change permissions for the directory [grafana_database](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/grafana_database) 
 This is required because the Grafana container will write its database to the local directory [grafana_database](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/grafana_database) 
 ```
 chmod -R 777 grafana_database
 ```
+
+#### instanciate the docker network and docker containers, and to start SaltStack daemons
+
 Run this command to instanciate the docker network and docker containers, and to start SaltStack daemons
 ```
 make up
 ```
+#### stop and remove the containers   
 Run this command to stop docker containers, remove docker containers, remove docker network
 ```
 make down
