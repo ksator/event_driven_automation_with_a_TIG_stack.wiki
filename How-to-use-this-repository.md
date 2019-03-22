@@ -151,5 +151,19 @@ docker images
 
 ### make workflow 
 
+Run this command to change permissions for the directory `grafana_database`. This is required because the Grafana container will write its database to the local directory `grafana_database` 
+```
 chmod -R 777 grafana_database
-
+```
+Run this command to generate Telegraf configuration files and saltstack files: 
+```
+make generate-conf
+```
+Run this command to instanciate the docker network and docker containers, and to start SaltStack daemons
+```
+make up
+```
+Run this command to stop docker containers, remove docker containers, remove docker network
+```
+make down
+```
