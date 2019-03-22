@@ -108,3 +108,52 @@ exit the telegraf container
 # exit
 ```
 
+## Grafana
+
+for troubleshooting purposes you can run this command
+```
+$ docker logs grafana
+```
+
+## Request tracker 
+
+for troubleshooting purposes you can run this command
+```
+$ docker logs request tracker
+```
+
+## Verify you can use ```rt``` Python library from saltstack master
+
+Run this command to start a shell session on the saltstack master container
+```
+docker exec -it master bash
+```
+on the saltstack master container, start a Python interactive session 
+```
+# python
+Python 2.7.12 (default, Dec  4 2017, 14:50:18)
+[GCC 5.4.0 20160609] on linux2
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import rt
+>>> tracker = rt.Rt('http://100.123.35.1:9080/REST/1.0/', 'root', 'password')
+>>> tracker.url
+'http://100.123.35.1:9080/REST/1.0/'
+>>> tracker.login()
+True
+>>> tracker.search(Queue='General', Status='new')
+[]
+>>> tracker.create_ticket(Queue='General', Subject='abc', Text='bla bla bla')
+1
+>>> tracker.reply(1, text='notes you want to add to the ticket 1')
+True
+>>> tracker.search(Queue='General')
+[{u'Status': u'open', u'Priority': u'3', u'Resolved': u'Not set', u'TimeLeft': u'0', u'Creator': u'root', u'Started': u'Wed Jul 11 09:30:57 2018', u'Starts': u'Not set', u'Created': u'Wed Jul 11 09:30:10 2018', u'Due': u'Not set', u'LastUpdated': u'Wed Jul 11 09:30:57 2018', u'FinalPriority': u'0', u'Queue': u'General', 'Requestors': [u''], u'Owner': u'Nobody', u'Told': u'Not set', u'TimeEstimated': u'0', u'InitialPriority': u'0', u'id': u'ticket/1', u'TimeWorked': u'0', u'Subject': u'abc'}]
+>>> for item in  tracker.search(Queue='General'):
+...    print item['id']
+...
+ticket/1
+>>> tracker.logout()
+True
+>>> exit()
+```
+Use RT GUI to verify the ticket details you created previously with Python interactive session
