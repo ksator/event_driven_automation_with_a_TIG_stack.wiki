@@ -66,45 +66,46 @@ For the next steps you can use of one these differents workflows:
 
 ### docker compose workflow 
 
-Run this script to generate Telegraf configuration files: 
+Run the script [generate_telegraf_configuration.py](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/generate_telegraf_configuration.py) to generate Telegraf configuration files: 
 ```
 python generate_telegraf_configuration.py
 ```
-Verify
+Verify the output in the directory [tig_configuration](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/tig_configuration)
 ```
 ls tig_configuration/
 ```
 
-Run this script to generate SaltStack files: 
+Run the script [generate_saltstack_configuration.py](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/generate_saltstack_configuration.py) to generate SaltStack files: 
 ```
 python generate_saltstack_configuration.py
 ```
-Verify
+Verify the output in the directory [saltstack_configuration](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/saltstack_configuration)
 ```
 ls saltstack_configuration/
 ```
 
-Run this command to change permissions for the directory `grafana_database`. This is required because the Grafana container will write its database to the local directory `grafana_database` 
+Run this command to change permissions for the directory [grafana_database](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/grafana_database).  
+This is required because the Grafana container will write its database to the local directory [grafana_database](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/grafana_database)   
 ```
 chmod -R 777 grafana_database
 ```
 
-Run this command to instantiate the containers (grafana, influxdb, telegraf, request tracker, salt master, salt minion). 
+Execute the [docker-compose.yml](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/docker-compose.yml) file to instantiate the containers (grafana, influxdb, telegraf, request tracker, salt master, salt minion). 
 ```
 docker-compose up -d
 ```
-Verify
+Run these commands to verify
 ```
 docker images
 docker-compose ps
 docker ps
 ```
 
-Run this command to start Saltstack services (master and minion) and proxies (one daemon Junos device)
+Run the script [start_saltstack.py](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/start_saltstack.py) to start Saltstack services (master and minion) and proxies (one daemon Junos device)
 ```
 python start_saltstack.py
 ```
-Verify
+Run these commands to verify
 ```
 docker exec -it master salt-key -L
 ```
@@ -114,7 +115,6 @@ docker exec -it master salt "minion1" cmd.run "more /etc/salt/minion"
 ```
 ```
 docker exec -it master salt 'vMX*' junos.cli 'show chassis hardware'
-docker exec -it  master salt vMX1 junos.cli "show agent sensors"
 docker exec -it  master  salt 'vMX*' state.apply validate_running_bgp_sessions
 ```
 run this command to start a shell session on the saltstack master
