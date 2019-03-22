@@ -107,9 +107,11 @@ docker ps
 
 #### Use Grafana GUI
 
-You can now use the Grafana GUI http://host_ip_address:9081.
-The default username and password are admin/admin, but we changed them to jcluser/Juniper!1
+You can now use the Grafana GUI http://host_ip_address:9081.  
+The default username and password are `admin` and `admin`, but we changed them to `jcluser` and `Juniper!1`  
+
 You should see dashboards  
+
 Fabric inventory (data pulled with SNMP)
 ![inventory.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/resources/inventory.png)  
 
@@ -144,7 +146,7 @@ docker exec -it master salt "minion1" cmd.run "more /etc/salt/minion"
 docker exec -it master salt 'vMX*' junos.cli 'show chassis hardware'
 docker exec -it  master  salt 'vMX*' state.apply validate_running_bgp_sessions
 ```
-#### watch the event bus 
+#### watch saltstack the event bus 
 run this command to start a shell session on the saltstack master
 ```
 docker exec -it master bash
@@ -166,8 +168,8 @@ SaltStack is configured to manage automatically tickets on Request Tracker.
 Break a BGP session.  
 
 Example if the BGP session between the spine vMX1 and the leaf vMX5 is not anymore established.   
-![BGP-issue-vMX1-vMX5.png](resources/BGP-issue-vMX1-vMX5.png)  
-![BGP-alert-vMX1-vMX5.png](resources/BGP-alert-vMX1-vMX5.png)  
+![BGP-issue-vMX1-vMX5.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/resources/BGP-issue-vMX1-vMX5.png)  
+![BGP-alert-vMX1-vMX5.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/resources/BGP-alert-vMX1-vMX5.png)  
  
 #### Use Request Tracker GUI 
 
@@ -175,10 +177,11 @@ Access Request Tracker GUI with http://host_ip_address:9080 in a browser.
 The default username and password are `root` and `password`  
 
 SaltStack created a ticket on Request Tracker, and updated the ticket with some details.  
-![RT-new-ticket.png](resources/RT-new-ticket.png)  
-![RT-ticket-details.png](resources/RT-ticket-details.png)  
+![RT-new-ticket.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/resources/RT-new-ticket.png)  
+![RT-ticket-details.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/resources/RT-ticket-details.png)  
 
 #### stop and remove the containers  
+
 Run this command on the ubuntu host to stop and remove the containers 
 ```
 docker-compose -f docker-compose.yml down
