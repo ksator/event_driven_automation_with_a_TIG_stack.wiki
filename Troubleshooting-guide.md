@@ -40,17 +40,21 @@ $ snmpwalk -v 2c -c public 100.123.1.0 .1.3.6.1.2.1.2.2
 
 ### test SNMP from Junos
 Run these commands to test oids on Junos devices: 
-
 ```
-ansible@demo-qfx5110-9> show snmp mib walk .1.3.6.1.2.1.15.3.1.2
-bgpPeerState.10.0.0.21 = 6
-bgpPeerState.10.0.0.22 = 6
-bgpPeerState.172.16.0.9 = 6
-bgpPeerState.172.16.0.11 = 6
+jcluser@vMX-addr-4> show snmp mib walk .1.3.6.1.2.1.15.3.1.7
+bgpPeerRemoteAddr.192.168.1.2 = 192.168.1.2
+bgpPeerRemoteAddr.192.168.2.2 = 192.168.2.2
+bgpPeerRemoteAddr.192.168.3.2 = 192.168.3.2
 ```
 ```
-ansible@demo-qfx5110-9> show snmp mib get bgpPeerState.10.0.0.21
-bgpPeerState.10.0.0.21 = 6
+jcluser@vMX-addr-4> show snmp mib walk .1.3.6.1.2.1.15.3.1.2
+bgpPeerState.192.168.1.2 = 6
+bgpPeerState.192.168.2.2 = 6
+bgpPeerState.192.168.3.2 = 6
+```
+```
+jcluser@vMX-addr-4> show snmp mib get bgpPeerState.192.168.1.2
+bgpPeerState.192.168.1.2 = 6
 ```
 
 ## telegraf
