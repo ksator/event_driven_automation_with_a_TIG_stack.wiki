@@ -122,13 +122,13 @@ for troubleshooting purposes you can run this command
 $ docker logs request tracker
 ```
 
-## Verify you can use ```rt``` Python library from saltstack master
+Verify you can use ```rt``` Python library from saltstack master
 
-Run this command to start a shell session on the saltstack master container
+- Run this command to start a shell session on the saltstack master container
 ```
 docker exec -it master bash
 ```
-on the saltstack master container, start a Python interactive session 
+- on the saltstack master container, start a Python interactive session 
 ```
 # python
 Python 2.7.12 (default, Dec  4 2017, 14:50:18)
