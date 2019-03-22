@@ -1,5 +1,3 @@
-# How to use this repository
-
 ## clone the repository
 ```
 git clone https://github.com/ksator/event_driven_automation_with_a_TIG_stack.git
