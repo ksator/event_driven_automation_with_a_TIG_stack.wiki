@@ -4,8 +4,9 @@ git clone https://github.com/ksator/event_driven_automation_with_a_TIG_stack.git
 cd event_driven_automation_with_a_TIG_stack
 ```
 
-## Update the [variables.yml](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/variables.yml) file
+## Update the variables.yml file 
 
+The [variables.yml](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/variables.yml) file defines devices ip address, credentials, .... 
 ```
 vi variables.yml
 ```
@@ -23,26 +24,26 @@ jcluser@vMX1> show version | match "Junos:|openconfig|na telemetry"
 ```
 
 You can use the python script [upgrade_junos.py](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/upgrade_junos.py) to install these 2 packages on your Junos devices.  
-Download the Junos packages ```openconfig``` and ```network agent``` from ```http://download.juniper.net/``` and save them in the `event_driven_automation_with_a_TIG_stack` directory  
-Execute the python script [upgrade_junos.py](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/upgrade_junos.py) `python ./upgrade_junos.py`
+- Download the Junos packages ```openconfig``` and ```network agent``` from http://download.juniper.net/ and save them in your `event_driven_automation_with_a_TIG_stack` directory  
+- Execute the python script [upgrade_junos.py](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/upgrade_junos.py) `python ./upgrade_junos.py`
 
 ###  Configure Junos
 
 Run these commands to configure the Junos devices (interfaces, BGP, grpc, snmp, ...)  
 
-[junos.yml](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/junos_configuration/junos.yml) variables file: 
+[junos.yml](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/junos_configuration/junos.yml) has the variables definition: 
 ```
 more junos_configuration/junos.yml
 ```
-[junos.j2](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/junos_configuration/junos.j2) configuration template:   
+[junos.j2](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/junos_configuration/junos.j2) is the template for Junos configuration:   
 ```
 more junos_configuration/junos.j2
 ```
-[configure_junos.py](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/configure_junos.py) python script to render the templates and load the configuration:  
+[configure_junos.py](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/configure_junos.py) is a python script to render the template [junos.j2](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/junos_configuration/junos.j2) with the variables [junos.yml](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/junos_configuration/junos.yml), and to load the generated configuration files on the devices:  
 ```
 python configure_junos.py
 ```
-[junos_configuration](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/junos_configuration) output directoty:
+[junos_configuration](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/junos_configuration) is the output directory:
 ```
 ls junos_configuration
 ```
@@ -54,7 +55,6 @@ Execute the python script [audit_junos.py](https://github.com/ksator/event_drive
 ```
 python audit_junos.py
 ```
-
 
 ## next steps 
 
