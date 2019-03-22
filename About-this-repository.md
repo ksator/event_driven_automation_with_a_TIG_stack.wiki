@@ -1,5 +1,3 @@
-# About this repository
-
 Junos devices (spines and leaves IP fabric)  
 ![topology.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/resources/topology.png)  
 
