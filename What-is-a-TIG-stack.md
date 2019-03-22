@@ -3,3 +3,11 @@ A TIG stack uses:
 - Influxdb to store the data collected
 - Grafana to visualize the data stored in Influxdb
 
+
+Example with Junos devices  
+
+![inventory_with_snmp.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/inventory_with_snmp.png)  
+![BGP_with_SNMP.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/BGP_with_SNMP.png)  
+![EBGP_sessions_Openconfig.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/EBGP_sessions_Openconfig.png)  
+![BGP-prefixes-received-openconfig.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/BGP-prefixes-received-openconfig.png)  
+![BGP-prefixes-sent-openconfig.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/BGP-prefixes-sent-openconfig.png)  
