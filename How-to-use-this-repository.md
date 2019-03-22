@@ -64,6 +64,8 @@ For the next steps you can use of one these differents workflows:
 
 ### docker compose workflow 
 
+#### generate Telegraf configuration files
+
 Run the script [generate_telegraf_configuration.py](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/generate_telegraf_configuration.py) to generate Telegraf configuration files: 
 ```
 python generate_telegraf_configuration.py
@@ -73,6 +75,7 @@ Verify the output in the directory [tig_configuration](https://github.com/ksator
 ls tig_configuration/
 ```
 
+#### generate SaltStack files
 Run the script [generate_saltstack_configuration.py](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/generate_saltstack_configuration.py) to generate SaltStack files: 
 ```
 python generate_saltstack_configuration.py
@@ -82,12 +85,15 @@ Verify the output in the directory [saltstack_configuration](https://github.com/
 ls saltstack_configuration/
 ```
 
+#### change permissions for the directory [grafana_database](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/grafana_database) 
+
 Run this command to change permissions for the directory [grafana_database](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/grafana_database).  
 This is required because the Grafana container will write its database to the local directory [grafana_database](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/grafana_database)   
 ```
 chmod -R 777 grafana_database
 ```
 
+#### instantiate the containers 
 Execute the [docker-compose.yml](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/docker-compose.yml) file to instantiate the containers (grafana, influxdb, telegraf, request tracker, salt master, salt minion). 
 ```
 docker-compose up -d
@@ -99,6 +105,7 @@ docker-compose ps
 docker ps
 ```
 
+#### start Saltstack services (master and minion) and proxies (one daemon Junos device)
 Run the script [start_saltstack.py](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/start_saltstack.py) to start Saltstack services (master and minion) and proxies (one daemon Junos device)
 ```
 python start_saltstack.py
