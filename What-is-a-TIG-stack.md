@@ -6,8 +6,8 @@ A TIG stack uses:
 
 Example with Junos devices  
 
-![inventory_with_snmp.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/inventory_with_snmp.png)  
-![BGP_with_SNMP.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/BGP_with_SNMP.png)  
-![EBGP_sessions_Openconfig.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/EBGP_sessions_Openconfig.png)  
-![BGP-prefixes-received-openconfig.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/BGP-prefixes-received-openconfig.png)  
-![BGP-prefixes-sent-openconfig.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/BGP-prefixes-sent-openconfig.png)  
+![inventory_with_snmp.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/resources/inventory_with_snmp.png)  
+![BGP_with_SNMP.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/resources/BGP_with_SNMP.png)  
+![EBGP_sessions_Openconfig.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/resources/EBGP_sessions_Openconfig.png)  
+![BGP-prefixes-received-openconfig.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/resources/BGP-prefixes-received-openconfig.png)  
+![BGP-prefixes-sent-openconfig.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/resources/BGP-prefixes-sent-openconfig.png)  
