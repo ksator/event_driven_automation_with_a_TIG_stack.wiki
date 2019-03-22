@@ -1,5 +1,3 @@
-# requirements to use this repository
-
 ## requirements on the Ubuntu host
 
 ### install these dependencies
