@@ -105,6 +105,28 @@ docker-compose ps
 docker ps
 ```
 
+#### Use Grafana GUI
+
+You can now use the Grafana GUI http://host_ip_address:9081.
+The default username and password are admin/admin, but we changed them to jcluser/Juniper!1
+You should see dashboards  
+Fabric inventory (data pulled with SNMP)
+![inventory.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/resources/inventory.png)  
+
+BGP (data pulled with SNMP)
+![BGP.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/resources/BGP.png)  
+
+BGP (data pushed with Openconfig)
+![EBGP_sessions_Openconfig.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/resources/EBGP_sessions_Openconfig.png)  
+
+BGP prefixes received (data pushed with Openconfig)
+![BGP-prefixes-received.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/resources/BGP-prefixes-received.png)  
+
+BGP prefixes sent (data pushed with Openconfig)   
+![BGP-prefixes-sent.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/resources/BGP-prefixes-sent.png)  
+
+You can create your own dashboards.
+
 #### start Saltstack services (master and minion) and proxies (one daemon Junos device)
 Run the script [start_saltstack.py](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/tree/master/start_saltstack.py) to start Saltstack services (master and minion) and proxies (one daemon Junos device)
 ```
@@ -122,26 +144,41 @@ docker exec -it master salt "minion1" cmd.run "more /etc/salt/minion"
 docker exec -it master salt 'vMX*' junos.cli 'show chassis hardware'
 docker exec -it  master  salt 'vMX*' state.apply validate_running_bgp_sessions
 ```
+#### watch the event bus 
 run this command to start a shell session on the saltstack master
 ```
 docker exec -it master bash
 ```
-on the saltstack master, run this command to verify is SaltStack receives webhook notifications from Grafana 
-
-```
-tcpdump -i eth0 port 5001 -vv
-```
-
 Salt provides a runner that displays events in real-time as they are received. Run this command on the saltstack master to watch the 0MQ event bus:
 ```
 salt-run state.event pretty=True
 ```
-
-run this command on the salrtstack master to exit
+run this command on the saltstack master to exit
 ```
 exit
 ```
 
+#### Break a BGP session 
+
+Grafana is configured to send a webhook notification (HTTP POST with a JSON body) to SaltStack when one of the spine has less than 4 BGP sessions established.  
+SaltStack is configured to manage automatically tickets on Request Tracker.   
+
+Break a BGP session.  
+
+Example if the BGP session between the spine vMX1 and the leaf vMX5 is not anymore established.   
+![BGP-issue-vMX1-vMX5.png](resources/BGP-issue-vMX1-vMX5.png)  
+![BGP-alert-vMX1-vMX5.png](resources/BGP-alert-vMX1-vMX5.png)  
+ 
+#### Use Request Tracker GUI 
+
+Access Request Tracker GUI with http://host_ip_address:9080 in a browser.  
+The default username and password are `root` and `password`  
+
+SaltStack created a ticket on Request Tracker, and updated the ticket with some details.  
+![RT-new-ticket.png](resources/RT-new-ticket.png)  
+![RT-ticket-details.png](resources/RT-ticket-details.png)  
+
+#### stop and remove the containers  
 Run this command on the ubuntu host to stop and remove the containers 
 ```
 docker-compose -f docker-compose.yml down
