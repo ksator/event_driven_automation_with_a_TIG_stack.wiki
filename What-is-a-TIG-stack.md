@@ -7,10 +7,10 @@ A TIG stack uses:
 Example with Junos devices  
 
 Fabric inventory (data pulled with SNMP)
-![inventory_with_snmp.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/resources/inventory_with_snmp.png)  
+![inventory.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/resources/inventory.png)  
 
 BGP (data pulled with SNMP)
-![BGP_with_SNMP.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/resources/BGP_with_SNMP.png)  
+![BGP.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/resources/BGP.png)  
 BGP (data pushed with Openconfig)
 ![EBGP_sessions_Openconfig.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/resources/EBGP_sessions_Openconfig.png)  
 BGP prefixes received (data pushed with Openconfig)
