@@ -270,9 +270,9 @@ BGP prefixes sent (data pushed with Openconfig)
 You can create your own dashboards.
 
 #### watch saltstack the event bus 
-run this command to start a shell session on the saltstack master
+run this command on the host to start a shell session on the saltstack master
 ```
-docker exec -it master bash
+make master-cli
 ```
 Salt provides a runner that displays events in real-time as they are received. Run this command on the saltstack master to watch the 0MQ event bus:
 ```
@@ -309,4 +309,11 @@ SaltStack created a ticket on Request Tracker, and updated the ticket with some 
 Run this command to stop docker containers, remove docker containers, remove docker network
 ```
 make down
+```
+Verify
+```
+docker-compose ps
+docker ps
+docker ps -a
+docker images
 ```
