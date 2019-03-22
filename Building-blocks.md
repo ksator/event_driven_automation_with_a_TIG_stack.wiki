@@ -1,5 +1,3 @@
-# Repository building blocks 
-
 ## Telegraf
 
 Telegraf is an open source collector written in GO.
