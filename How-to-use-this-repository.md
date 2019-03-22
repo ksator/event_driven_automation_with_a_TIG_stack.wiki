@@ -110,7 +110,7 @@ docker ps
 You can now use the Grafana GUI http://host_ip_address:9081.  
 The default username and password are `admin` and `admin`, but we changed them to `jcluser` and `Juniper!1`  
 
-You should see dashboards  
+You should these dashboards  
 
 Fabric inventory (data pulled with SNMP)
 ![inventory.png](https://github.com/ksator/event_driven_automation_with_a_TIG_stack/blob/master/resources/inventory.png)  
@@ -163,6 +163,7 @@ exit
 #### Break a BGP session 
 
 Grafana is configured to send a webhook notification (HTTP POST with a JSON body) to SaltStack when one of the spine has less than 4 BGP sessions established.  
+In this demo, Grafana is configured to delay the webhook notification by 2 minutes.    
 SaltStack is configured to manage automatically tickets on Request Tracker.   
 
 Break a BGP session.  
