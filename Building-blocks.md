@@ -19,7 +19,7 @@ It is written in GO.
 
 ## Request Tracker
 
-Request Tracker (RT) is an open source issue tracking system.
+Request Tracker (RT) is an open source issues tracking system.
 
 ## SaltStack
 
